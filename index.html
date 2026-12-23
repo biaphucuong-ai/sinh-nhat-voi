@@ -91,10 +91,11 @@ footer{background:linear-gradient(#a9d2df 150px,#a9c07c 150px);color:#2d3a1c;pad
 footer .big{font-size:26px}
 /* bia mo thiep */
 #cua{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:linear-gradient(#a9d2df,#f8f1e4);transition:opacity .7s,transform .7s;overflow:hidden}
-#cua[hidden]{display:none}#cua.mo{opacity:0;transform:scale(1.12);pointer-events:none}
+#cua{cursor:pointer}#cua[hidden]{display:none}#cua.mo{opacity:0;transform:scale(1.12);pointer-events:none}
 #cua svg{width:min(62vw,40svh,300px);height:auto}
 #cua p{font:400 clamp(40px,11vw,64px)/1.15 "Great Vibes",cursive;color:var(--wine)}
 #mo{animation:nhun 1.5s ease-in-out infinite alternate;border-radius:30px;padding:13px 32px}
+#goi{font-size:16px;color:var(--soft);visibility:hidden}
 /* nen dong */
 .stage .co{transform-origin:50% 0;animation:du 2.8s ease-in-out infinite alternate}
 .may{animation:may 9s ease-in-out infinite alternate}
@@ -170,10 +171,11 @@ footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
 <pattern id="coday" width="96" height="74" patternUnits="userSpaceOnUse"><path d="M0 8Q48 26 96 8" fill="none" stroke="#6b5747" stroke-width="1.500"/><path d="M6 11l34 7-20 36z" fill="#a84a2c"/><path d="M54 18l36-7-15 37z" fill="#e0b75f"/></pattern>
 </defs></svg>
 
-<div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button></div>
+<div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button><small id="goi">♪ Chạm vào chú voi để nghe nhạc</small></div>
 <script>document.getElementById('cua').hidden=false;document.body.style.overflow='hidden'</script>
 <div id="nen2" aria-hidden="true"></div>
-<audio id="am" src="nhac.mp3" loop preload="auto"></audio>
+<audio id="am0" src="nhac-voi.mp3" loop preload="auto"></audio>
+<audio id="am"  src="nhac.mp3" loop preload="auto"></audio>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nghe nhạc" title="Nghe nhạc">♪</button>
 
 <nav id="menu" aria-label="Các mục trong thiệp"><a href="#loi-moi">Lời mời</a><a href="#ngay-gio">Ngày giờ</a><a href="#dieu-uoc">Điều ước</a><a href="#album">Album</a><a href="#banh-kem">Bánh kem</a></nav>
@@ -300,14 +302,18 @@ $('dong').onclick=()=>xem.close();$('truoc').onclick=()=>lat(-1);$('sau').onclic
 xem.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();lat(e.key==='ArrowLeft'?-1:1)}};
 
 // Nhạc: bật khi khách mở thiệp, vì điện thoại chặn nhạc tự phát
-const am=$('am');am.volume=.8;
+const am=$('am'), am0=$('am0');am.volume=am0.volume=.8;
 const hien=()=>{const on=!am.paused;$('nhac').setAttribute('aria-pressed',on);$('nhac').textContent=on?'■':'♪';$('nhac').ariaLabel=$('nhac').title=on?'Tắt nhạc':'Nghe nhạc'};
 am.onplay=am.onpause=hien;
 const bat=()=>am.play().catch(()=>{});
 $('nhac').onclick=()=>am.paused?bat():am.pause();
-let nghi=false;
-document.addEventListener('visibilitychange',()=>{if(document.hidden){nghi=!am.paused;am.pause()}else if(nghi)bat()});
-$('mo').onclick=()=>{bat();$('cua').classList.add('mo');document.body.style.overflow='';phao();setTimeout(()=>$('cua').hidden=true,750)};
+// Màn đầu: thử phát ngay; nếu trình duyệt chặn thì phát ở lần chạm đầu tiên
+let daMo=false, nghi=null;
+const batDau=()=>{if(!daMo&&am0.paused)am0.play().then(()=>{if(daMo)am0.pause();$('goi').style.visibility='hidden'}).catch(()=>{if(!daMo)$('goi').style.visibility='visible'})};
+batDau();
+$('cua').addEventListener('click',e=>{if(!e.target.closest('#mo'))batDau()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){nghi=[am0,am].find(a=>!a.paused);nghi?.pause()}else nghi?.play().catch(()=>{})});
+$('mo').onclick=()=>{daMo=true;am0.pause();bat();$('cua').classList.add('mo');document.body.style.overflow='';phao();setTimeout(()=>$('cua').hidden=true,750)};
 
 // Nền động: cánh hoa rơi và bướm bay, thưa để không che chữ
 if(!tinh.matches){
