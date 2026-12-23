@@ -95,6 +95,9 @@ footer .big{font-size:26px}
 #cua svg{width:min(62vw,40svh,300px);height:auto}
 #cua p{font:400 clamp(40px,11vw,64px)/1.15 "Great Vibes",cursive;color:var(--wine)}
 #mo{animation:nhun 1.5s ease-in-out infinite alternate;border-radius:30px;padding:13px 32px}
+#goi{font-size:19px;color:var(--wine);margin-top:8px;animation:nhay2 1s ease-in-out infinite alternate}
+#goi.an{visibility:hidden}
+@keyframes nhay2{from{opacity:1}to{opacity:.45}}
 /* nen dong */
 .stage .co{transform-origin:50% 0;animation:du 2.8s ease-in-out infinite alternate}
 .may{animation:may 9s ease-in-out infinite alternate}
@@ -170,7 +173,7 @@ footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
 <pattern id="coday" width="96" height="74" patternUnits="userSpaceOnUse"><path d="M0 8Q48 26 96 8" fill="none" stroke="#6b5747" stroke-width="1.500"/><path d="M6 11l34 7-20 36z" fill="#a84a2c"/><path d="M54 18l36-7-15 37z" fill="#e0b75f"/></pattern>
 </defs></svg>
 
-<div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button></div>
+<div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button><strong id="goi">♪ Chạm vào để nghe nhạc</strong></div>
 <script>document.getElementById('cua').hidden=false;document.body.style.overflow='hidden'</script>
 <div id="nen2" aria-hidden="true"></div>
 <audio id="am0" src="nhac-voi.mp3?2" playsinline loop preload="auto"></audio>
@@ -310,6 +313,7 @@ $('nhac').onclick=()=>{if(am.paused)bat();else{canThu=false;am.pause()}};
 for(const k of ['click','touchend'])document.addEventListener(k,e=>{if(canThu&&daMo&&!e.target.closest('#nhac,#mo'))bat()},{capture:true,passive:true});
 // Màn đầu: thử phát ngay; nếu trình duyệt chặn thì phát ở lần chạm đầu tiên
 let nghi=null;
+am0.addEventListener('playing',()=>$('goi').classList.add('an'));
 const batDau=()=>{if(!daMo)am0.play().then(()=>{if(daMo)am0.pause()}).catch(()=>{})};
 batDau();
 for(const k of ['click','touchend','pointerup'])$('cua').addEventListener(k,e=>{if(!e.target.closest('#mo'))batDau()});
