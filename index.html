@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sinh nhật Voi 2 tuổi</title>
-<meta name="claude:search" content="Thiệp mời sinh nhật 2 tuổi của Voi dạng trang web, 19 giờ ngày 24 tháng 12. Người xem đọc lời mời, đếm ngược tới giờ tiệc, chạm bánh để thổi nến và nghe nhạc. Có ảnh Voi trên nền bóng bay, tranh chú voi con, nền giấy kem. Còn gọi là thiệp điện tử, birthday invitation.">
+<meta name="claude:search" content="Thiệp mời sinh nhật 2 tuổi của Voi dạng trang web, 19 giờ ngày 24 tháng 12. Người xem đọc lời mời, đếm ngược tới giờ tiệc, xem album ảnh, chạm bánh để thổi nến và nghe nhạc. Có ảnh Voi giữa đồng cỏ hoa, tranh chú voi con vẫy tai, nền giấy kem. Còn gọi là thiệp điện tử, birthday invitation.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Thiệp mời sinh nhật Voi 2 tuổi">
 <meta property="og:description" content="19 giờ, ngày 24 tháng 12. Con mời cả nhà tới dự ạ!">
@@ -24,7 +24,7 @@ button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
 #nhac{position:fixed;z-index:5;left:16px;bottom:16px;border-radius:50%;width:50px;height:50px;padding:0;font-size:22px;box-shadow:0 5px 16px #3a2a2055}
 .orn{width:170px;height:20px;margin:16px auto;color:var(--gold)}
 /* hero */
-.hero{padding:0 0 clamp(48px,8vw,80px);background:linear-gradient(#a9d2df 0,#d9e8e0 34svh,#f8f1e4 50svh)}
+.hero{padding:0 0 clamp(48px,8vw,80px);background:linear-gradient(#a9d2df 0,#dcebdc 34svh,#f8f1e4 50svh)}
 .stage{position:relative;height:clamp(350px,56svh,640px);overflow:hidden}
 .stage>svg{position:absolute;left:0;bottom:0;width:100%}
 .hills{height:36%}
@@ -48,6 +48,19 @@ h1{font:400 clamp(54px,15vw,112px)/1.1 "Great Vibes",cursive;color:var(--wine);p
 .strip h3{font-size:25px;color:var(--wine);margin:16px 0 4px}
 .strip p{color:var(--soft)}
 @media(min-width:1060px){.strip{justify-content:center}}
+/* album */
+.luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:10px;margin-top:30px}
+@media(min-width:760px){.luoi{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.luoi button{padding:0;background:#e6dac2;aspect-ratio:3/4;overflow:hidden;border-radius:4px}
+.luoi button:first-child{grid-area:span 2/span 2;border-radius:999px 999px 4px 4px;aspect-ratio:auto}
+.luoi img,.xem img{display:block;width:100%;height:100%;object-fit:cover}
+.xem{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#2b2019;color:#fff}
+.xem .day{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.xem .day::-webkit-scrollbar{display:none}
+.xem .day div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:64px 10px 76px;height:100%}
+.xem img{object-fit:contain;min-height:0}
+.xem>button{position:absolute;background:#8a3b22;width:50px;height:50px;padding:0;border-radius:50%;font-size:22px}
+#dong{top:10px;right:12px}#truoc{bottom:14px;left:calc(50% - 62px)}#sau{bottom:14px;left:calc(50% + 12px)}
 /* banh */
 .cake{background:var(--olive);color:#f7efdd}
 .cake h2{color:#f0d9a6}.cake .lead{color:#ece3cc}
@@ -66,8 +79,46 @@ h1{font:400 clamp(54px,15vw,112px)/1.1 "Great Vibes",cursive;color:var(--wine);p
 .moi .canh svg{width:100%;border-radius:999px 999px 3px 3px}
 .moi h2{line-height:1.32}
 .ky{width:min(74%,250px);margin:22px auto 0;color:#c8372d}
-footer{background:#a9d2df;color:#26434e;padding:34px 20px 96px}
+footer{background:linear-gradient(#a9d2df 150px,#a9c07c 150px);color:#2d3a1c;padding:34px 20px 96px;overflow:hidden}
 footer .big{font-size:26px}
+/* bia mo thiep */
+#cua{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:linear-gradient(#a9d2df,#f8f1e4);transition:opacity .7s,transform .7s;overflow:hidden}
+#cua[hidden]{display:none}#cua.mo{opacity:0;transform:scale(1.12);pointer-events:none}
+#cua svg{width:min(62vw,40svh,300px);height:auto}
+#cua p{font:400 clamp(40px,11vw,64px)/1.15 "Great Vibes",cursive;color:var(--wine)}
+#mo{animation:nhun 1.5s ease-in-out infinite alternate;border-radius:30px;padding:13px 32px}
+/* nen dong */
+.stage .co{transform-origin:50% 0;animation:du 2.8s ease-in-out infinite alternate}
+.may{animation:may 9s ease-in-out infinite alternate}
+.voi{transform-box:fill-box;transform-origin:50% 60%;animation:gat 2.6s ease-in-out infinite alternate}
+#nen2{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#nen2 *{position:absolute;will-change:transform}
+#nen2 i{top:-20px;border-radius:80% 8px 80% 8px;opacity:.8;animation:rai linear infinite}
+#nen2 .buom{width:34px;height:28px;animation:luon linear infinite alternate}
+.buom svg{inset:0;width:100%;height:100%;overflow:visible}
+.canhb{transform-origin:20px 16px;animation:vay .32s ease-in-out infinite alternate}
+.tait,.taip,.voivoi{transform-box:fill-box}
+.tait{transform-origin:100% 45%;animation:taitrai .9s ease-in-out infinite alternate}
+.taip{transform-origin:0 45%;animation:taiphai .9s ease-in-out infinite alternate}
+.voivoi{transform-origin:20% 5%;animation:vungvoi 1.7s ease-in-out infinite alternate}
+.nhay{transform-box:fill-box;transform-origin:50% 100%;animation:nhaynhot .9s ease-in-out infinite alternate}
+.nhay.b{animation-delay:-.45s}
+.hoa{transform-origin:0 0;animation:ngahoa 2.4s ease-in-out infinite alternate}
+.stage .hoas{height:100%;overflow:visible}
+footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
+.luoi button:first-child img{animation:phong 9s ease-in-out infinite alternate}
+@keyframes du{from{transform:skewX(-2.5deg) scaleY(.96)}to{transform:skewX(2.5deg) scaleY(1.05)}}
+@keyframes may{from{transform:translateX(-12px)}to{transform:translateX(16px)}}
+@keyframes rai{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@keyframes luon{0%{transform:translate(0,0) rotate(8deg)}30%{transform:translate(16vw,-9vh) rotate(-10deg)}60%{transform:translate(6vw,-20vh) rotate(12deg)}to{transform:translate(24vw,-30vh) rotate(-6deg)}}
+@keyframes vay{to{transform:scaleX(.45)}}
+@keyframes taitrai{from{transform:rotate(-5deg)}to{transform:rotate(7deg) scaleX(.93)}}
+@keyframes taiphai{from{transform:rotate(5deg)}to{transform:rotate(-7deg) scaleX(.93)}}
+@keyframes vungvoi{from{transform:rotate(-3deg)}to{transform:rotate(6deg)}}
+@keyframes nhaynhot{from{transform:scale(1.02,.98)}to{transform:translateY(-5px) scale(.99,1.02)}}
+@keyframes ngahoa{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes phong{to{transform:scale(1.07)}}
+@keyframes nhun{to{transform:scale(1.06)}}
 /* bay */
 .troi{animation:troi 5s ease-in-out infinite alternate}
 .gat{transform-box:fill-box;transform-origin:50% 90%;animation:gat 3.4s ease-in-out infinite alternate}
@@ -77,7 +128,7 @@ footer .big{font-size:26px}
 @keyframes troi{to{transform:translateY(-9px)}}
 @keyframes gat{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 @keyframes roi{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}html{scroll-behavior:auto}#nen2{display:none}}
 </style></head><body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -86,43 +137,48 @@ footer .big{font-size:26px}
 <symbol id="orn" viewBox="0 0 170 20"><g fill="none" stroke="currentColor"><path d="M0 10h62M108 10h62M62 10q9-9 14 0q-5 9-14 0M108 10q-9-9-14 0q5 9 14 0"/></g><path fill="currentColor" d="M85 16s-7-4-7-8.500a3.700 3.700 0 0 1 7-1.500a3.700 3.700 0 0 1 7 1.500C92 12 85 16 85 16z"/></symbol>
 <symbol id="voi" viewBox="0 0 300 330">
  <ellipse cx="150" cy="317" rx="104" ry="10" fill="#3a2a20" opacity=".16"/>
- <path d="M96 84C48 34 4 66 8 126c4 56 54 78 92 48z" fill="url(#da)"/><path d="M92 98C58 64 26 84 28 126c3 38 38 50 64 32z" fill="url(#tai)"/>
- <path d="M204 84c48-50 92-18 88 42-4 56-54 78-92 48z" fill="#93a7b7"/><path d="M208 98c34-34 66-14 64 28-3 38-38 50-64 32z" fill="url(#tai)"/>
+ <g class="tait"><path d="M96 84C48 34 4 66 8 126c4 56 54 78 92 48z" fill="url(#da)"/><path d="M92 98C58 64 26 84 28 126c3 38 38 50 64 32z" fill="url(#tai)"/></g>
+ <g class="taip"><path d="M204 84c48-50 92-18 88 42-4 56-54 78-92 48z" fill="#93a7b7"/><path d="M208 98c34-34 66-14 64 28-3 38-38 50-64 32z" fill="url(#tai)"/></g>
  <path d="M92 176c-28 44-30 112-6 134h128c24-22 22-90-6-134z" fill="url(#da)"/>
  <ellipse cx="146" cy="258" rx="47" ry="44" fill="#d6e0e6"/>
  <path d="M208 176c28 44 30 112 6 134h-30c22-30 26-84 4-134z" fill="#7f95a6" opacity=".45"/>
  <g><ellipse cx="96" cy="296" rx="37" ry="23" fill="#b1c1cd"/><ellipse cx="204" cy="296" rx="37" ry="23" fill="#93a7b7"/>
  <g fill="#f6ece0"><ellipse cx="76" cy="305" rx="7" ry="6"/><ellipse cx="95" cy="310" rx="7" ry="6"/><ellipse cx="114" cy="306" rx="7" ry="6"/><ellipse cx="186" cy="306" rx="7" ry="6"/><ellipse cx="205" cy="310" rx="7" ry="6"/><ellipse cx="224" cy="305" rx="7" ry="6"/></g></g>
  <path d="M104 196c-22 8-34 26-32 44" fill="none" stroke="#a9bac7" stroke-width="27" stroke-linecap="round"/>
- <ellipse cx="150" cy="122" rx="75" ry="70" fill="url(#da)"/>
+ <ellipse cx="216" cy="168" rx="20" ry="26" fill="#8fa4b4"/><ellipse cx="150" cy="122" rx="75" ry="70" fill="url(#da)"/>
  <ellipse cx="122" cy="80" rx="26" ry="12" fill="#fff" opacity=".22" transform="rotate(-24 122 80)"/>
- <g fill="none" stroke-linecap="round"><path d="M151 146c0 54 30 80 58 60 16-12 18-30 13-46" stroke="#7f95a6" stroke-width="35"/><path d="M149 142c0 54 31 81 59 61 15-11 18-28 13-44" stroke="#a9bac7" stroke-width="31"/>
- <path d="M137 168q11 6 23 1M143 187q11 2 21-6M156 206q9-3 15-13" stroke="#7f95a6" stroke-width="2.500"/></g>
- <ellipse cx="221" cy="150" rx="11" ry="5" fill="#dfa195"/>
+ <g class="voivoi" fill="none" stroke-linecap="round"><path d="M151 146c0 54 30 80 58 60 16-12 18-30 13-46" stroke="#7f95a6" stroke-width="35"/><path d="M149 142c0 54 31 81 59 61 15-11 18-28 13-44" stroke="#a9bac7" stroke-width="31"/>
+ <path d="M137 168q11 6 23 1M143 187q11 2 21-6M156 206q9-3 15-13" stroke="#7f95a6" stroke-width="2.500"/><ellipse cx="221" cy="150" rx="11" ry="5" fill="#dfa195"/></g>
  <circle cx="112" cy="124" r="8.500" fill="#2f2620"/><circle cx="186" cy="124" r="8.500" fill="#2f2620"/><circle cx="109" cy="121" r="3" fill="#fff"/><circle cx="183" cy="121" r="3" fill="#fff"/>
  <path d="M100 106q9-8 20-4M178 102q11-4 20 4" fill="none" stroke="#6d8393" stroke-width="3" stroke-linecap="round"/>
  <ellipse cx="98" cy="146" rx="13" ry="8" fill="#e99c8e" opacity=".6"/><ellipse cx="199" cy="143" rx="12" ry="8" fill="#e99c8e" opacity=".6"/>
 </symbol>
 <symbol id="mu" viewBox="0 0 80 90"><path d="M6 78L42 10l32 66q-34 14-68 2z" fill="#a84a2c"/><path d="M42 10l32 66q-10 5-22 6z" fill="#8a3b22"/><path d="M17 57q22 9 47-1l5 10q-28 11-57 1zM30 33q12 5 23-1l4 9q-16 6-32 1z" fill="#f0d9a6"/><circle cx="42" cy="11" r="10" fill="#f0d9a6"/></symbol>
-<symbol id="bong" viewBox="0 0 70 90"><path d="M35 2c20 0 31 15 31 33 0 20-17 39-31 41C21 74 4 55 4 35 4 17 15 2 35 2z" fill="currentColor"/><path d="M52 8c18 14 18 50-17 68 14-2 31-21 31-41 0-11-5-21-14-27z" fill="#000" opacity=".12"/><ellipse cx="22" cy="24" rx="6" ry="11" fill="#fff" opacity=".45" transform="rotate(24 22 24)"/><path d="M29 84l6-9 6 9z" fill="currentColor"/></symbol>
+<symbol id="hoa" viewBox="0 0 40 90"><path d="M20 24Q17 60 20 90" fill="none" stroke="#6f8a4c" stroke-width="3"/><path d="M19 62Q5 58 3 46q14 1 16 16zM20 72q14-3 16-16-14 2-16 16z" fill="#84a05c"/><g fill="currentColor"><circle cx="20" cy="9" r="7.500"/><circle cx="31" cy="17" r="7.500"/><circle cx="27" cy="30" r="7.500"/><circle cx="13" cy="30" r="7.500"/><circle cx="9" cy="17" r="7.500"/></g><circle cx="20" cy="20" r="6.500" fill="#f2b63f"/></symbol>
+<symbol id="cauvong" viewBox="0 0 400 200"><g fill="none" stroke-width="15"><path d="M12 200a188 188 0 0 1 376 0" stroke="#e58b78"/><path d="M27 200a173 173 0 0 1 346 0" stroke="#f3bd72"/><path d="M42 200a158 158 0 0 1 316 0" stroke="#f8e39a"/><path d="M57 200a143 143 0 0 1 286 0" stroke="#a9cf9a"/><path d="M72 200a128 128 0 0 1 256 0" stroke="#86bfd0"/></g></symbol>
+<symbol id="mattroi" viewBox="0 0 80 80"><circle cx="40" cy="40" r="38" fill="#fbe3a4"/><circle cx="40" cy="40" r="28" fill="#f8cf6d"/><circle cx="31" cy="37" r="3" fill="#6b4a1e"/><circle cx="49" cy="37" r="3" fill="#6b4a1e"/><path d="M32 45q8 8 16 0" fill="none" stroke="#6b4a1e" stroke-width="2.500" stroke-linecap="round"/><g fill="#ee9b7c" opacity=".7"><circle cx="25" cy="44" r="4"/><circle cx="55" cy="44" r="4"/></g></symbol>
 <symbol id="may" viewBox="0 0 120 50"><path d="M20 46a17 17 0 0 1 2-33 25 25 0 0 1 46-3 19 19 0 0 1 30 14 11 11 0 0 1 3 22z" fill="#fffaf0"/></symbol>
 <filter id="sap" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter>
 <pattern id="coday" width="96" height="74" patternUnits="userSpaceOnUse"><path d="M0 8Q48 26 96 8" fill="none" stroke="#6b5747" stroke-width="1.500"/><path d="M6 11l34 7-20 36z" fill="#a84a2c"/><path d="M54 18l36-7-15 37z" fill="#e0b75f"/></pattern>
 </defs></svg>
 
+<div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button></div>
+<script>document.getElementById('cua').hidden=false;document.body.style.overflow='hidden'</script>
+<div id="nen2" aria-hidden="true"></div>
+<audio id="am" src="nhac.mp3" loop preload="auto"></audio>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nghe nhạc" title="Nghe nhạc">♪</button>
 
 <header class="hero">
  <div class="stage">
   <svg class="hills" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50Q90 0 200 40T400 24V120H0z" fill="#bccb9c"/><path d="M0 76Q120 30 240 70T400 62V120H0z" fill="#d8d6a9"/><path d="M0 104Q200 72 400 102V120H0z" fill="#f8f1e4"/></svg>
   <svg class="co" aria-hidden="true"><rect width="100%" height="74" fill="url(#coday)"/></svg>
-  <svg class="main" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Voi cười tươi giữa bóng bay, tay giơ đồ chơi đỏ và lá cờ">
-   <use href="#may" x="-30" y="250" width="112" height="47"/><use href="#may" x="236" y="82" width="70" height="29" opacity=".85"/>
-   <g class="troi"><g fill="none" stroke="#6b5747" stroke-width="1.300"><path d="M352 206Q344 330 356 470M310 170Q326 330 346 470M20 386Q30 430 24 480"/></g>
-    <use href="#bong" x="272" y="78" width="74" height="95" color="#e0b75f"/><use href="#bong" x="318" y="112" width="74" height="95" color="#6f9fae"/><use href="#bong" x="-12" y="308" width="62" height="80" color="#e0b75f"/></g>
-   <image href="voi.webp" x="48" y="66" width="300" height="785"/>
+  <svg class="main" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Voi cười tươi giữa đồng cỏ hoa, tay giơ đồ chơi đỏ và lá cờ, hai chú voi con vẫy tai hai bên">
+   <use href="#cauvong" x="-30" y="182" width="460" height="230" opacity=".85"/><use class="troi" href="#mattroi" x="312" y="72" width="70" height="70"/>
+   <g class="may"><use href="#may" x="-24" y="96" width="96" height="40"/><use href="#may" x="330" y="190" width="100" height="42"/><use href="#may" x="-190" y="170" width="120" height="50"/><use href="#may" x="520" y="110" width="130" height="54"/></g>
+   <image class="voi" href="voi.webp" x="70" y="70" width="260" height="680"/>
   </svg>
-  <svg class="truoc" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34q22-30 52-12 20-26 54-6 26-22 58 0 30-20 58 2 30-24 60-2 26-18 52 2 34-22 66 14v30H0z" fill="#f8f1e4"/></svg>
+  <svg class="truoc" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q100-6 210 10T400 8V60H0z" fill="#a9c07c"/><path d="M0 48q22-14 52-5 20-12 54-3 26-10 58 0 30-9 58 1 30-11 60-1 26-8 52 1 34-10 66 6v13H0z" fill="#f8f1e4"/></svg>
+  <svg class="hoas" viewBox="0 0 400 480" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g id="hoas"></g><g class="nhay"><svg data-voi x="-8" y="352" width="104" height="114" viewBox="0 0 300 330"/></g><g class="nhay b"><svg data-voi x="306" y="358" width="98" height="108" viewBox="0 0 300 330"/><use href="#mu" x="338" y="345" width="28" height="32"/></g></svg>
  </div>
  <em>Thiệp mời sinh nhật</em>
  <h1>Lê Phú Đăng Dương</h1>
@@ -133,9 +189,9 @@ footer .big{font-size:26px}
 <section class="moi"><div class="in">
  <div class="canh"><svg viewBox="0 0 400 520" role="img" aria-label="Voi đứng cạnh chú voi con, bánh và hộp quà"><path fill="#a9d2df" d="M0 0h400v520H0z"/><circle cx="200" cy="180" r="150" fill="#fbe3a4" opacity=".75"/><use href="#may" x="16" y="190" width="96" height="40"/>
   <path d="M0 126Q200 30 400 126" fill="none" stroke="#6b5747" stroke-width="1.500"/><path d="M58 102l34-13-7 38zM142 79l34-4-14 36zM226 75l34 4-20 34z" fill="#a84a2c"/><path d="M100 87l34-7-11 37zM184 74h34l-17 36zM268 81l34 8-25 32z" fill="#fffaf0"/>
-  <g class="troi"><path d="M330 268Q322 340 306 392M370 240Q360 320 310 392" fill="none" stroke="#6b5747" stroke-width="1.300"/><use href="#bong" x="298" y="186" width="64" height="82" color="#a84a2c"/><use href="#bong" x="338" y="158" width="64" height="82" color="#e0b75f"/></g>
+  <use href="#cauvong" x="120" y="236" width="330" height="165" opacity=".85"/>
   <path d="M0 400q200-50 400 0v120H0z" fill="#bccb9c"/><path d="M0 452q200-34 400 0v68H0z" fill="#d8d6a9"/>
-  <use href="#voi" x="206" y="284" width="178" height="196"/><use href="#mu" x="266" y="262" width="50" height="56"/>
+  <g class="nhay"><svg data-voi x="206" y="284" width="178" height="196" viewBox="0 0 300 330"/><use href="#mu" x="266" y="262" width="50" height="56"/></g><g style="color:#e58b78"><g transform="translate(365 508)"><g class="hoa"><use href="#hoa" x="-15" y="-68" width="30" height="68"/></g></g></g><g style="color:#fffaf0"><g transform="translate(227 510)"><g class="hoa"><use href="#hoa" x="-13" y="-58" width="26" height="58"/></g></g></g><g style="color:#fffaf0"><g transform="translate(388 474)"><g class="hoa"><use href="#hoa" x="-12" y="-54" width="24" height="54"/></g></g></g>
   <ellipse cx="136" cy="494" rx="82" ry="10" fill="#3a2a20" opacity=".2"/><image href="voi.webp" x="62" y="112" width="148" height="387"/>
   <g transform="translate(-212 150)"><path d="M222 288h58v52h-58z" fill="#6f9fae"/><path d="M262 288h18v52h-18z" fill="#557f8c"/><path d="M216 278h70v15h-70z" fill="#8fbccb"/><path d="M245 278h11v62h-11z" fill="#fffaf0"/><path d="M250 278q-24-24-26-6 4 8 26 6 24-24 27-6-4 8-27 6z" fill="#fffaf0"/></g>
  </svg></div>
@@ -157,9 +213,17 @@ footer .big{font-size:26px}
  <div class="strip" tabindex="0" aria-label="Ba điều ước, vuốt ngang để xem">
   <figure><svg viewBox="0 0 300 380" aria-hidden="true"><path fill="#bfdde3" d="M0 0h300v380H0z"/><circle cx="150" cy="140" r="104" fill="#fbe3a4"/><circle cx="150" cy="140" r="76" fill="#f6cf78"/><use href="#may" x="6" y="150" width="96" height="40"/><use href="#may" x="206" y="96" width="84" height="35"/><path d="M0 300q150-60 300 0v80H0z" fill="#aebf88"/><use href="#voi" x="52" y="128" width="200" height="220"/><g fill="#fffaf0"><circle cx="38" cy="338" r="6"/><circle cx="262" cy="330" r="6"/><circle cx="230" cy="360" r="5"/><circle cx="76" cy="362" r="5"/></g></svg><h3>Khỏe mạnh</h3><p>Con ăn ngon, ngủ ngoan, bước chân vững như chú voi con.</p></figure>
   <figure><svg viewBox="0 0 300 380" aria-hidden="true"><path fill="#f1cdb5" d="M0 0h300v380H0z"/><path d="M0 74Q150 132 300 74" fill="none" stroke="#8a3b22" stroke-width="2"/><g><path d="M34 86l30 8-20 26z" fill="#a84a2c"/><path d="M86 99l30 4-17 27z" fill="#fffaf0"/><path d="M137 103h30l-15 28z" fill="#6f9fae"/><path d="M188 102l30-5-13 30z" fill="#fffaf0"/><path d="M238 94l29-9-9 31z" fill="#a84a2c"/></g><path d="M0 306h300v74H0z" fill="#a84a2c"/><use href="#voi" x="42" y="138" width="190" height="209"/><use href="#mu" x="104" y="112" width="56" height="63"/><g><path d="M222 288h58v52h-58z" fill="#e0b75f"/><path d="M262 288h18v52h-18z" fill="#c4983f"/><path d="M216 278h70v15h-70z" fill="#f0d9a6"/><path d="M245 278h11v62h-11z" fill="#8a3b22"/><path d="M250 278q-24-24-26-6 4 8 26 6 24-24 27-6-4 8-27 6z" fill="#8a3b22"/></g></svg><h3>Vui tươi</h3><p>Ngày nào con cũng được cười và được chơi cùng cả nhà.</p></figure>
-  <figure><svg viewBox="0 0 300 380" aria-hidden="true"><path fill="#34506a" d="M0 0h300v380H0z"/><path d="M196 52a46 46 0 1 0 38 70 38 38 0 0 1-38-70z" fill="#fbe3a4"/><g fill="#fbe3a4"><circle cx="80" cy="96" r="3"/><circle cx="122" cy="52" r="2.500"/><circle cx="52" cy="160" r="2.500"/><circle cx="256" cy="176" r="3"/><circle cx="146" cy="104" r="2"/><circle cx="262" cy="80" r="2"/></g><path d="M0 306q150-46 300 0v74H0z" fill="#25394d"/><use href="#voi" x="52" y="134" width="200" height="220"/><use href="#may" x="-14" y="318" width="150" height="62"/><use href="#may" x="172" y="324" width="150" height="62"/></svg><h3>Bình an</h3><p>Cả nhà mình luôn khỏe và ở bên con thật lâu.</p></figure>
+  <figure><svg viewBox="0 0 300 380" aria-hidden="true"><path fill="#cfe6df" d="M0 0h300v380H0z"/><use href="#cauvong" x="-20" y="150" width="340" height="170"/><use href="#may" x="10" y="60" width="90" height="38"/><use href="#may" x="200" y="42" width="84" height="35"/><path d="M0 296q150-52 300 0v84H0z" fill="#aebf88"/><use href="#voi" x="52" y="128" width="200" height="220"/><g color="#e58b78"><use href="#hoa" x="18" y="284" width="34" height="76"/><use href="#hoa" x="252" y="292" width="32" height="72"/></g><g color="#fffaf0"><use href="#hoa" x="44" y="306" width="28" height="63"/><use href="#hoa" x="228" y="312" width="26" height="58"/></g></svg><h3>Bình an</h3><p>Cả nhà mình luôn khỏe và ở bên con thật lâu.</p></figure>
  </div>
 </div></section>
+
+<section style="padding-top:0"><div class="in">
+ <h2>Album của con</h2>
+ <svg class="orn" aria-hidden="true"><use href="#orn"/></svg>
+ <p class="lead">Chạm vào ảnh để xem to hơn.</p>
+ <div class="luoi" id="luoi"></div>
+</div></section>
+<dialog class="xem" id="xem" aria-label="Xem ảnh"><div class="day" id="day"></div><button id="dong" type="button" aria-label="Đóng">✕</button><button id="truoc" type="button" aria-label="Ảnh trước">←</button><button id="sau" type="button" aria-label="Ảnh sau">→</button></dialog>
 
 <section class="cake"><div class="in">
  <h2>Thổi nến cùng con nhé</h2>
@@ -179,7 +243,7 @@ footer .big{font-size:26px}
  <p id="uoc" aria-live="polite">Một, hai, ba, phù!</p>
 </div></section>
 
-<footer><p class="big">Con đợi cả nhà nhé!</p><p>Voi, 19 giờ ngày 24 tháng 12</p></footer>
+<footer><svg viewBox="0 0 520 170" aria-hidden="true"><path d="M-400 128Q260 84 920 128V260H-400z" fill="#a9c07c"/><g class="nhay"><svg data-voi x="40" y="0" width="140" height="154" viewBox="0 0 300 330"/></g><g class="nhay b"><svg data-voi x="205" y="34" width="110" height="121" viewBox="0 0 300 330"/></g><g class="nhay"><svg data-voi x="345" y="62" width="85" height="94" viewBox="0 0 300 330"/></g></svg><p class="big">Con đợi cả nhà nhé!</p><p>Voi, 19 giờ ngày 24 tháng 12</p></footer>
 
 <script>
 {
@@ -194,6 +258,10 @@ function dem(){
 }
 dem();setInterval(dem,1000);
 
+document.querySelectorAll('[data-voi]').forEach(e=>e.innerHTML=$('voi').innerHTML);
+{const n=Math.max(400,480*innerWidth/(innerHeight*.56))/2+40;let h='';
+for(let x=200-n,i=0;x<200+n;x+=27,i++){const c=x>105&&x<300?17:26+i*7%12;h+=`<g color="${['#e58b78','#fffaf0','#f2c14e','#f0a9b4'][i%4]}" transform="translate(${x} ${c<20?452:434+i*13%22})"><g class="hoa" style="animation-delay:-${i*.37%2.4}s"><use href="#hoa" x="${-c/2}" y="${-c*2.25}" width="${c}" height="${c*2.25}"/></g></g>`}
+$('hoas').innerHTML=h}
 const mau=['#a84a2c','#e0b75f','#6f9fae','#f3cbbf','#fffaf0'], tinh=matchMedia('(prefers-reduced-motion:reduce)');
 function phao(){
   if(tinh.matches)return;
@@ -207,13 +275,32 @@ function thoi(){tat=!tat;$('banh').classList.toggle('tat',tat);$('nut').textCont
   $('uoc').textContent=tat?'Con cảm ơn cả nhà ạ!':'Một, hai, ba, phù!';if(tat)phao()}
 $('banh').onclick=$('nut').onclick=thoi;
 
-// Giai điệu mừng sinh nhật, tự tổng hợp bằng trình duyệt: [nốt MIDI, số phách]
-const bai=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
-let ac,hen,ra;
-function not(m,t,d){for(const [k,g] of [[1,.2],[2,.06],[4,.02]]){const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=440*2**((m-69)/12)*k;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0005,t+d+.5);o.connect(v).connect(ra);o.start(t);o.stop(t+d+.6)}}
-function choi(){let t=ac.currentTime+.1;const b=.52,t0=t;for(const [m,l] of bai){not(m+5,t,l*b);t+=l*b}hen=setTimeout(choi,(t-t0+1)*1000)}
-$('nhac').onclick=()=>{const on=$('nhac').getAttribute('aria-pressed')!=='true';
-  if(on){ac=new (window.AudioContext||window.webkitAudioContext)();ra=ac.createGain();ra.connect(ac.destination);ac.resume();choi()}else{clearTimeout(hen);ac.close()}
-  $('nhac').setAttribute('aria-pressed',on);$('nhac').textContent=on?'■':'♪';$('nhac').ariaLabel=$('nhac').title=on?'Tắt nhạc':'Nghe nhạc'};
+const anh=[[1,'Voi nhìn thẳng, vẻ mặt nghiêm nghị'],[2,'Voi mặc áo xanh, mỉm cười'],[3,'Voi bên bánh kem dâu'],[4,'Voi cười thật tươi'],[5,'Voi đội mũ, đeo kính râm'],[6,'Voi nằm cười trên giường'],[7,'Voi chơi ở bãi biển'],[8,'Voi đứng trước biển lúc chiều'],[9,'Voi ngắm biển'],[10,'Voi đứng dưới hàng cây ở biển'],[11,'Voi ngồi tựa gối'],[12,'Voi ngồi trên bậc thềm'],[14,'Voi cười tít mắt']].map(([n,t])=>[`album/${p2(n)}.webp`,t]);
+const xem=$('xem'), day=$('day');
+$('luoi').innerHTML=anh.map(([f,t],i)=>`<button type="button" data-i="${i}" aria-label="Xem ảnh: ${t}"><img src="${f}" alt="${t}" loading="lazy" width="900" height="1200"></button>`).join('');
+day.innerHTML=anh.map(([f,t])=>`<div><img src="${f}" alt="${t}" loading="lazy"></div>`).join('');
+const toi=(i,b)=>day.scrollTo({left:i*day.clientWidth,behavior:b}), lat=n=>{const i=Math.round(day.scrollLeft/day.clientWidth)+n;toi((i+anh.length)%anh.length,tinh.matches?'instant':'smooth')};
+$('luoi').onclick=e=>{const b=e.target.closest('button');if(b){xem.showModal();document.body.style.overflow='hidden';toi(+b.dataset.i,'instant')}};
+xem.onclose=()=>document.body.style.overflow='';
+$('dong').onclick=()=>xem.close();$('truoc').onclick=()=>lat(-1);$('sau').onclick=()=>lat(1);
+xem.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();lat(e.key==='ArrowLeft'?-1:1)}};
+
+// Nhạc: bật khi khách mở thiệp, vì điện thoại chặn nhạc tự phát
+const am=$('am');am.volume=.8;
+const hien=()=>{const on=!am.paused;$('nhac').setAttribute('aria-pressed',on);$('nhac').textContent=on?'■':'♪';$('nhac').ariaLabel=$('nhac').title=on?'Tắt nhạc':'Nghe nhạc'};
+am.onplay=am.onpause=hien;
+const bat=()=>am.play().catch(()=>{});
+$('nhac').onclick=()=>am.paused?bat():am.pause();
+let nghi=false;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){nghi=!am.paused;am.pause()}else if(nghi)bat()});
+$('mo').onclick=()=>{bat();$('cua').classList.add('mo');document.body.style.overflow='';phao();setTimeout(()=>$('cua').hidden=true,750)};
+
+// Nền động: cánh hoa rơi và bướm bay, thưa để không che chữ
+if(!tinh.matches){
+  const R=(a,b)=>a+Math.random()*(b-a);let h='';
+  for(let i=0;i<13;i++){const c=R(8,14),t=R(10,18);h+=`<i style="left:${R(0,100)}%;width:${c}px;height:${c}px;background:${['#f0a99a','#f7cfc3','#e58b78'][i%3]};animation-duration:${t}s;animation-delay:-${R(0,t)}s;--x:${R(-70,70)}px;--r:${R(-500,500)}deg"></i>`}
+  [['2%','82%','#e0953f'],['66%','70%','#c96a86'],['30%','96%','#5f9fb3']].forEach(([x,y,m],i)=>h+=`<span class="buom" style="left:${x};top:${y};color:${m};animation-duration:${13+i*3}s"><svg viewBox="0 0 40 32"><g class="canhb"><path fill="currentColor" d="M20 15C16 0 2-2 2 8c0 8 9 9 18 8C10 18 6 24 9 29c4 4 10-3 11-12 1 9 7 16 11 12 3-5-1-11-11-13 9 1 18 0 18-8 0-10-14-8-18 7z"/><g fill="#fffaf0" opacity=".7"><circle cx="9" cy="8" r="2.500"/><circle cx="31" cy="8" r="2.500"/></g></g><path d="M20 8v16M20 9q-2-6-5-7M20 9q2-6 5-7" fill="none" stroke="#4a352a" stroke-width="2" stroke-linecap="round"/></svg></span>`);
+  $('nen2').innerHTML=h;
+}
 }
 </script></body></html>
