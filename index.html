@@ -173,8 +173,8 @@ footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
 <div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button></div>
 <script>document.getElementById('cua').hidden=false;document.body.style.overflow='hidden'</script>
 <div id="nen2" aria-hidden="true"></div>
-<audio id="am0" src="nhac-voi.mp3" loop preload="auto"></audio>
-<audio id="am"  src="nhac.mp3" loop preload="auto"></audio>
+<audio id="am0" src="nhac-voi.mp3?2" playsinline loop preload="auto"></audio>
+<audio id="am"  src="nhac.mp3?2" playsinline loop preload="auto"></audio>
 <button id="nhac" type="button" aria-pressed="false" aria-label="Nghe nhạc" title="Nghe nhạc">♪</button>
 
 <nav id="menu" aria-label="Các mục trong thiệp"><a href="#loi-moi">Lời mời</a><a href="#ngay-gio">Ngày giờ</a><a href="#dieu-uoc">Điều ước</a><a href="#album">Album</a><a href="#banh-kem">Bánh kem</a></nav>
@@ -304,11 +304,13 @@ xem.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault
 const am=$('am'), am0=$('am0');am.volume=am0.volume=.8;
 const hien=()=>{const on=!am.paused;$('nhac').setAttribute('aria-pressed',on);$('nhac').textContent=on?'■':'♪';$('nhac').ariaLabel=$('nhac').title=on?'Tắt nhạc':'Nghe nhạc'};
 am.onplay=am.onpause=hien;
-const bat=()=>am.play().catch(()=>{});
-$('nhac').onclick=()=>am.paused?bat():am.pause();
+let daMo=false, canThu=false; // mở thiệp rồi mà nhạc chưa lên thì mỗi lần chạm sau thử lại, tới khi kêu
+const bat=()=>{canThu=true;return am.play().then(()=>canThu=false).catch(()=>{})};
+$('nhac').onclick=()=>{if(am.paused)bat();else{canThu=false;am.pause()}};
+for(const k of ['click','touchend'])document.addEventListener(k,e=>{if(canThu&&daMo&&!e.target.closest('#nhac,#mo'))bat()},{capture:true,passive:true});
 // Màn đầu: thử phát ngay; nếu trình duyệt chặn thì phát ở lần chạm đầu tiên
-let daMo=false, nghi=null;
-const batDau=()=>{if(!daMo&&am0.paused)am0.play().then(()=>{if(daMo)am0.pause()}).catch(()=>{})};
+let nghi=null;
+const batDau=()=>{if(!daMo)am0.play().then(()=>{if(daMo)am0.pause()}).catch(()=>{})};
 batDau();
 for(const k of ['click','touchend','pointerup'])$('cua').addEventListener(k,e=>{if(!e.target.closest('#mo'))batDau()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){nghi=[am0,am].find(a=>!a.paused);nghi?.pause()}else nghi?.play().catch(()=>{})});
