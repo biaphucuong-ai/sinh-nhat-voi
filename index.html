@@ -14,7 +14,8 @@
 <meta property="og:image:alt" content="Mời dự sinh nhật Voi 2 tuổi">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="19 giờ, ngày 24 tháng 12. Con mời cả nhà tới dự ạ!">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--paper:#f8f1e4;--ink:#3a2a20;--soft:#6b5747;--wine:#8a3b22;--gold:#8f6c3c;--gold2:#e3c88f;--olive:#454a2f}
 *{box-sizing:border-box;min-width:0}
@@ -39,8 +40,8 @@ html{scroll-padding-top:48px}
 #menu a:focus-visible{outline:2px solid var(--wine);outline-offset:-4px}
 #album{scroll-margin-top:28px}
 /* hero */
-.hero{padding:0 0 clamp(48px,8vw,80px);background:linear-gradient(#a9d2df 0,#dcebdc 34svh,#f8f1e4 50svh)}
-.stage{position:relative;height:clamp(340px,51svh,640px);overflow:hidden}
+.hero{padding:0 0 clamp(48px,8vw,80px);background:linear-gradient(#a9d2df 0,#dcebdc 34vh,#f8f1e4 50vh)}
+.stage{position:relative;height:51vh;height:clamp(340px,51vh,640px);height:clamp(340px,51svh,640px);overflow:hidden}
 .stage>svg{position:absolute;left:0;bottom:0;width:100%}
 .hills{height:36%}
 .stage .main{height:100%;overflow:visible}.stage .truoc{height:15%;bottom:-3px}.stage .co{bottom:auto;top:0;height:74px}
@@ -78,6 +79,9 @@ h1{font:400 min(11.7vw,112px)/1.2 "Great Vibes",cursive;color:var(--wine);paddin
 .xem img{object-fit:contain;min-height:0}
 .xem>button{position:absolute;background:#8a3b22;width:50px;height:50px;padding:0;border-radius:50%;font-size:22px}
 #dong{top:10px;right:12px}#truoc{bottom:14px;left:calc(50% - 62px)}#sau{bottom:14px;left:calc(50% + 12px)}
+.xem:not([open]){display:none}
+.xem[open]{position:fixed;top:0;left:0;z-index:20}
+@supports not (aspect-ratio:1){.luoi button{height:58vw;max-height:330px}.luoi button:first-child{height:auto;max-height:none}}
 /* banh */
 .cake{background:var(--olive);color:#f7efdd}
 .cake h2{color:#f0d9a6}.cake .lead{color:#ece3cc}
@@ -99,9 +103,9 @@ h1{font:400 min(11.7vw,112px)/1.2 "Great Vibes",cursive;color:var(--wine);paddin
 footer{background:linear-gradient(#a9d2df 150px,#a9c07c 150px);color:#2d3a1c;padding:34px 20px 96px;overflow:hidden}
 footer .big{font-size:26px}
 /* bia mo thiep */
-#cua{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:linear-gradient(#a9d2df,#f8f1e4);transition:opacity .7s,transform .7s;overflow:hidden}
-#cua{cursor:pointer}#cua[hidden]{display:none}#cua.mo{opacity:0;transform:scale(1.12);pointer-events:none}
-#cua svg{width:min(62vw,40svh,300px);height:auto}
+#cua{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;background:linear-gradient(#a9d2df,#f8f1e4);transition:opacity .5s;overflow:auto;-webkit-tap-highlight-color:transparent}
+#cua{cursor:pointer}#cua[hidden]{display:none}#cua.mo{opacity:0;pointer-events:none}
+#cua svg{width:62vw;max-width:250px;height:250px;max-height:42vh}
 #cua p{font:400 clamp(40px,11vw,64px)/1.15 "Great Vibes",cursive;color:var(--wine)}
 #mo{animation:nhun 1.5s ease-in-out infinite alternate;border-radius:30px;padding:13px 32px}
 #goi{font-size:19px;color:var(--wine);margin-top:8px;animation:nhay2 1s ease-in-out infinite alternate}
@@ -111,11 +115,11 @@ footer .big{font-size:26px}
 .stage .co{transform-origin:50% 0;animation:du 2.8s ease-in-out infinite alternate}
 .may{animation:may 9s ease-in-out infinite alternate}
 .voi{transform-box:fill-box;transform-origin:50% 60%;animation:gat 2.6s ease-in-out infinite alternate}
-#nen2{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#nen2{position:fixed;top:0;left:0;right:0;bottom:0;z-index:3;pointer-events:none;overflow:hidden}
 #nen2 *{position:absolute;will-change:transform}
 #nen2 i{top:-20px;border-radius:80% 8px 80% 8px;opacity:.8;animation:rai linear infinite}
 #nen2 .buom{width:34px;height:28px;animation:luon linear infinite alternate}
-.buom svg{inset:0;width:100%;height:100%;overflow:visible}
+.buom svg{top:0;left:0;width:100%;height:100%;overflow:visible}
 .canhb{transform-origin:20px 16px;animation:vay .32s ease-in-out infinite alternate}
 .tait,.taip,.voivoi{transform-box:fill-box}
 .tait{transform-origin:100% 45%;animation:taitrai .9s ease-in-out infinite alternate}
@@ -183,7 +187,21 @@ footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
 </defs></svg>
 
 <div id="cua" hidden role="dialog" aria-label="Mở thiệp"><svg viewBox="0 16 300 384" aria-hidden="true"><g class="nhay"><svg data-voi x="0" y="60" width="290" height="319" viewBox="0 0 300 330"/><use href="#mu" x="98" y="24" width="80" height="90"/></g><g color="#e58b78"><g transform="translate(25 394)"><g class="hoa"><use href="#hoa" x="-21" y="-94" width="42" height="94"/></g></g></g><g color="#fffaf0"><g transform="translate(271 392)"><g class="hoa"><use href="#hoa" x="-19" y="-86" width="38" height="86"/></g></g></g></svg><p>Con mời cả nhà</p><button id="mo" type="button">Mở thiệp của con</button><strong id="goi">♪ Chạm vào để nghe nhạc</strong></div>
-<script>document.getElementById('cua').hidden=false;document.body.style.overflow='hidden'</script>
+<script>
+// Mở thiệp chỉ cần đoạn ngắn này: nhạc hay phần khác lỗi thì khách vẫn vào được. Viết kiểu cũ để máy đời cũ chạy được.
+(function(){
+  var cua=document.getElementById('cua'), nut=document.getElementById('mo'), xong=false;
+  cua.hidden=false;
+  function mo(){
+    if(xong)return; xong=true; window.daMoThiep=true;
+    cua.className='mo';
+    setTimeout(function(){cua.hidden=true;cua.style.display='none'},550);
+    try{if(window.khiMo)window.khiMo()}catch(e){}
+  }
+  nut.addEventListener('click',mo);
+  window.moThiep=mo;
+})();
+</script>
 <div id="nen2" aria-hidden="true"></div>
 <audio id="am0" src="nhac-voi.mp3?2" playsinline loop preload="auto"></audio>
 <audio id="am"  src="nhac.mp3?2" playsinline loop preload="auto"></audio>
@@ -307,27 +325,29 @@ const xem=$('xem'), day=$('day');
 $('luoi').innerHTML=anh.map(([f,t],i)=>`<button type="button" data-i="${i}" aria-label="Xem ảnh: ${t}"><img src="${f}" alt="${t}" loading="lazy" width="900" height="1200"></button>`).join('');
 day.innerHTML=anh.map(([f,t])=>`<div><img src="${f}" alt="${t}" loading="lazy"></div>`).join('');
 const toi=(i,b)=>day.scrollTo({left:i*day.clientWidth,behavior:b}), lat=n=>{const i=Math.round(day.scrollLeft/day.clientWidth)+n;toi((i+anh.length)%anh.length,tinh.matches?'instant':'smooth')};
-$('luoi').onclick=e=>{const b=e.target.closest('button');if(b){xem.showModal();document.body.style.overflow='hidden';toi(+b.dataset.i,'instant')}};
+$('luoi').onclick=e=>{const b=e.target.closest('button');if(b){xem.showModal?xem.showModal():xem.setAttribute('open','');document.body.style.overflow='hidden';toi(+b.dataset.i,'instant')}};
 xem.onclose=()=>document.body.style.overflow='';
-$('dong').onclick=()=>xem.close();$('truoc').onclick=()=>lat(-1);$('sau').onclick=()=>lat(1);
+$('dong').onclick=()=>{if(xem.close)xem.close();else{xem.removeAttribute('open');xem.onclose()}};$('truoc').onclick=()=>lat(-1);$('sau').onclick=()=>lat(1);
 xem.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();lat(e.key==='ArrowLeft'?-1:1)}};
 
 // Nhạc: bật khi khách mở thiệp, vì điện thoại chặn nhạc tự phát
 const am=$('am'), am0=$('am0');am.volume=am0.volume=.8;
 const hien=()=>{const on=!am.paused;$('nhac').setAttribute('aria-pressed',on);$('nhac').textContent=on?'■':'♪';$('nhac').ariaLabel=$('nhac').title=on?'Tắt nhạc':'Nghe nhạc'};
 am.onplay=am.onpause=hien;
+const phat=a=>new Promise((ok,loi)=>{const k=a.play();k&&k.then?k.then(ok,loi):ok()});
 let daMo=false, canThu=false; // mở thiệp rồi mà nhạc chưa lên thì mỗi lần chạm sau thử lại, tới khi kêu
-const bat=()=>{canThu=true;return am.play().then(()=>canThu=false).catch(()=>{})};
+const bat=()=>{canThu=true;return phat(am).then(()=>canThu=false).catch(()=>{})};
 $('nhac').onclick=()=>{if(am.paused)bat();else{canThu=false;am.pause()}};
 for(const k of ['click','touchend'])document.addEventListener(k,e=>{if(canThu&&daMo&&!e.target.closest('#nhac,#mo'))bat()},{capture:true,passive:true});
 // Màn đầu: thử phát ngay; nếu trình duyệt chặn thì phát ở lần chạm đầu tiên
 let nghi=null;
 am0.addEventListener('playing',()=>$('goi').classList.add('an'));
-const batDau=()=>{if(!daMo)am0.play().then(()=>{if(daMo)am0.pause()}).catch(()=>{})};
+const batDau=()=>{if(!daMo)phat(am0).then(()=>{if(daMo)am0.pause()}).catch(()=>{})};
 batDau();
 for(const k of ['click','touchend','pointerup'])$('cua').addEventListener(k,e=>{if(!e.target.closest('#mo'))batDau()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){nghi=[am0,am].find(a=>!a.paused);nghi?.pause()}else nghi?.play().catch(()=>{})});
-$('mo').onclick=()=>{daMo=true;am0.pause();bat();$('cua').classList.add('mo');document.body.style.overflow='';phao();setTimeout(()=>$('cua').hidden=true,750)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){nghi=[am0,am].find(a=>!a.paused);if(nghi)nghi.pause()}else if(nghi)phat(nghi).catch(()=>{})});
+window.khiMo=()=>{daMo=true;try{am0.pause()}catch(e){}bat();phao()};
+if(window.daMoThiep)window.khiMo();
 
 // Nền động: cánh hoa rơi và bướm bay, thưa để không che chữ
 if(!tinh.matches){
