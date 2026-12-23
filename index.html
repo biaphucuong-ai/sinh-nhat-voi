@@ -107,7 +107,7 @@ footer .big{font-size:26px}
 #cua{cursor:pointer}#cua[hidden]{display:none}#cua.mo{opacity:0;pointer-events:none}
 #cua svg{width:62vw;max-width:250px;height:250px;max-height:42vh}
 #cua p{font:400 clamp(40px,11vw,64px)/1.15 "Great Vibes",cursive;color:var(--wine)}
-#mo{animation:nhun 1.5s ease-in-out infinite alternate;border-radius:30px;padding:13px 32px}
+#mo{animation:nhun 1.5s ease-in-out infinite alternate;touch-action:manipulation;position:relative;z-index:2;border-radius:30px;padding:13px 32px}
 #goi{font-size:19px;color:var(--wine);margin-top:8px;animation:nhay2 1s ease-in-out infinite alternate}
 #goi.an{visibility:hidden}
 @keyframes nhay2{from{opacity:1}to{opacity:.45}}
@@ -142,7 +142,7 @@ footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
 @keyframes nhaynhot{from{transform:scale(1.02,.98)}to{transform:translateY(-5px) scale(.99,1.02)}}
 @keyframes ngahoa{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 @keyframes phong{to{transform:scale(1.07)}}
-@keyframes nhun{to{transform:scale(1.06)}}
+@keyframes nhun{from{box-shadow:0 0 0 0 #8a3b2266}to{box-shadow:0 0 0 12px #8a3b2200}}
 /* bay */
 .troi{animation:troi 5s ease-in-out infinite alternate}
 .gat{transform-box:fill-box;transform-origin:50% 90%;animation:gat 3.4s ease-in-out infinite alternate}
@@ -199,6 +199,10 @@ footer svg{width:min(100%,520px);margin:0 auto -14px;overflow:visible}
     try{if(window.khiMo)window.khiMo()}catch(e){}
   }
   nut.addEventListener('click',mo);
+  nut.addEventListener('touchend',mo);
+  // Chạm chỗ khác: lần đầu bật nhạc, lần sau mở luôn, khỏi cần trúng nút
+  var cham=0;
+  cua.addEventListener('click',function(e){if(e.target!==nut&&++cham>1)mo()});
   window.moThiep=mo;
 })();
 </script>
